@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Group - SplitShare</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fas fa-hand-holding-usd"></i></div>
+      <h2>Split<span>Share</span></h2>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="groups.html"><i class="fas fa-users"></i> Groups</a></li>
+      <li><a href="expenses.html"><i class="fas fa-receipt"></i> Expenses</a></li>
+      <li><a href="balances.html"><i class="fas fa-scale-balanced"></i> Balances</a></li>
+      <li><a href="settle-up.html"><i class="fas fa-handshake"></i> Settle Up</a></li>
+      <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+
+    </ul>
+    <div class="sidebar-footer">
+      <a href="#" onclick="SettingsManager.toggleDarkMode();return false" style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;color:rgba(255,255,255,0.7);font-size:14px;transition:var(--transition);text-decoration:none" onmouseover="this.style.background='rgba(255,255,255,0.08)';this.style.color='white'" onmouseout="this.style.background='transparent';this.style.color='rgba(255,255,255,0.7)'">
+        <i class="fas fa-moon" style="width:20px;text-align:center"></i> <span>Dark Mode</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="form-page">
+      <div class="step-indicator">
+        <div class="step completed"><i class="fas fa-check"></i></div>
+        <div class="step completed"><i class="fas fa-check"></i></div>
+        <div class="step active">3</div>
+      </div>
+      <div class="form-card" id="reviewGroup">
+        <h1>Review Group</h1>
+        <p class="subtitle">Verify all details before creating the group</p>
+        <div class="review-section">
+          <h3>Group Details</h3>
+          <div class="review-item"><span class="label">Group Name</span><span class="value" id="reviewGroupName">-</span></div>
+          <div class="review-item"><span class="label">Description</span><span class="value" id="reviewDescription">-</span></div>
+          <div class="review-item"><span class="label">Currency</span><span class="value" id="reviewCurrency">-</span></div>
+          <div class="review-item"><span class="label">Total Members</span><span class="value" id="reviewMemberCount">0</span></div>
+        </div>
+        <div class="review-section">
+          <h3>Members</h3>
+          <div id="reviewMemberList"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-outline" id="reviewBackBtn" onclick="window.location.href='add-members.html'"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="btn btn-success btn-lg" id="createGroupBtn"><i class="fas fa-check"></i> Create Group</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    function loadReview() {
+      var data = localStorage.getItem('splitshare_tempGroup');
+      if (!data) { window.location.href = 'create-group.html'; return; }
+      var group = JSON.parse(data);
+      document.getElementById('reviewGroupName').textContent = group.name || 'Unnamed Group';
+      document.getElementById('reviewDescription').textContent = group.description || 'No description';
+      document.getElementById('reviewCurrency').textContent = group.currency || 'INR';
+      document.getElementById('reviewMemberCount').textContent = group.members.length;
+      var list = document.getElementById('reviewMemberList');
+      var html = '';
+      for (var i = 0; i < group.members.length; i++) {
+        html += '<div class="review-item"><span class="label">' + (i+1) + '. ' + (group.members[i].name || 'Unnamed') + '</span></div>';
+      }
+      list.innerHTML = html;
+      document.getElementById('createGroupBtn').onclick = function() {
+        var groups = JSON.parse(localStorage.getItem('splitshare_groups')) || [];
+        groups.push(group);
+        localStorage.setItem('splitshare_groups', JSON.stringify(groups));
+        localStorage.setItem('splitshare_currentGroupId', group.id);
+        localStorage.removeItem('splitshare_tempGroup');
+        window.location.href = 'dashboard.html?id=' + group.id;
+      };
+    }
+    document.addEventListener('DOMContentLoaded', loadReview);
+  </script>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/group.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

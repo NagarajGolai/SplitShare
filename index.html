@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SplitShare - Expense Sharing</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/table.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+  <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fas fa-hand-holding-usd"></i></div>
+      <h2>Split<span>Share</span></h2>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="groups.html"><i class="fas fa-users"></i> Groups</a></li>
+      <li><a href="expenses.html"><i class="fas fa-receipt"></i> Expenses</a></li>
+      <li><a href="balances.html"><i class="fas fa-scale-balanced"></i> Balances</a></li>
+      <li><a href="settle-up.html"><i class="fas fa-handshake"></i> Settle Up</a></li>
+      <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+
+    </ul>
+    <div class="sidebar-footer">
+      <a href="#" onclick="SettingsManager.toggleDarkMode();return false"
+        style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;color:rgba(255,255,255,0.7);font-size:14px;transition:var(--transition);text-decoration:none"
+        onmouseover="this.style.background='rgba(255,255,255,0.08)';this.style.color='white'"
+        onmouseout="this.style.background='transparent';this.style.color='rgba(255,255,255,0.7)'">
+        <i class="fas fa-moon" style="width:20px;text-align:center"></i> <span>Dark Mode</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="page-header">
+      <h1>SplitShare</h1>
+      <p>All Groups Summary</p>
+    </div>
+    <div id="homeSummary"></div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="loaderOverlay" class="loader-overlay">
+    <div class="loader"></div>
+  </div>
+  <!-- <div id="confirmDialog" class="confirm-dialog">
+    <div class="confirm-box">
+      <h3>Confirm</h3>
+      <p id="confirmMessage">Are you sure?</p>
+
+      <div class="confirm-actions">
+        <button class="btn btn-outline" id="confirmCancel">Cancel</button>
+        <button class="btn btn-danger" id="confirmOk">Delete</button>
+      </div>
+    </div>
+  </div> -->
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/group.js"></script>
+  <script src="assets/js/member.js"></script>
+  <script src="assets/js/expense.js"></script>
+  <script src="assets/js/balance.js"></script>
+  <script src="assets/js/settle.js"></script>
+  <script src="assets/js/report.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
